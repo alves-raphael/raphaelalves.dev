@@ -1,46 +1,56 @@
-# Astro Starter Kit: Basics
+# raphaelalves.dev
 
-```sh
-npm create astro@latest -- --template basics
-```
+Personal portfolio for Raphael Alves — fullstack engineer. Built with
+[Astro](https://astro.build), served in English at `/` and Portuguese at
+`/pt/`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
 /
+├── CV.pdf                     # source résumé (LinkedIn export)
 ├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
+│   ├── cv-raphael-alves.pdf   # downloadable copy of CV.pdf
+│   ├── favicon.svg
+│   └── favicon.ico
+├── src/
+│   ├── components/            # page sections (Nav, Hero, About, Stack,
+│   │                             Experience, Credentials, Contact, Footer)
+│   ├── i18n/
+│   │   └── content.ts         # all copy, keyed by en/pt — edit here, not
+│   │                             inside components
+│   ├── lib/
+│   │   ├── experience.ts      # computes years of experience from CAREER_START
+│   │   └── i18n.ts            # {placeholder} string interpolation helper
+│   ├── layouts/
+│   │   └── Layout.astro       # shared shell, meta tags, language redirect
+│   ├── pages/
+│   │   ├── index.astro        # English (default)
+│   │   └── pt/index.astro     # Portuguese
+│   └── styles/
+│       └── global.css         # design tokens ("technical spec sheet" theme)
 └── package.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Content, i18n behavior, and update conventions are documented in more detail
+in `CLAUDE.md` / `AGENTS.md`.
 
-## 🧞 Commands
+## Commands
 
-All commands are run from the root of the project, from a terminal:
+All commands run from the root of the project:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| Command           | Action                                       |
+| :----------------- | :------------------------------------------- |
+| `npm install`       | Install dependencies                         |
+| `npm run dev`       | Start local dev server at `localhost:4321`   |
+| `npm run build`     | Build the production site to `./dist/`       |
+| `npm run preview`   | Preview the build locally before deploying   |
 
-## 👀 Want to learn more?
+## Updating content
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Copy: edit `src/i18n/content.ts` (`content.en` / `content.pt`), keeping both
+  languages in sync.
+- Résumé: replace `CV.pdf` at the repo root and `public/cv-raphael-alves.pdf`
+  together.
+- Experience changelog: add a new entry to the top of the `releases` array in
+  `content.ts` (both languages), versioned as `vN.0.0`.
