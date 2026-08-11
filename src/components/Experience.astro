@@ -1,0 +1,186 @@
+---
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].experience;
+
+const marks: Record<string, string> = { added: '+', changed: '^', fixed: '~' };
+---
+
+<section class="section" id="experiencia">
+	<div class="wrap">
+		<p class="eyebrow">{t.eyebrow}</p>
+		<h2 class="section-title">{t.title}</h2>
+		<p class="legend">
+			<span class="added">{t.legend.added}</span>
+			<span class="changed">{t.legend.changed}</span>
+			<span class="fixed">{t.legend.fixed}</span>
+		</p>
+
+		<ol class="releases">
+			{
+				t.releases.map((release) => (
+					<li class="release">
+						<div class="release-head">
+							<span class="version">{release.version}</span>
+							<div class="who">
+								<h3>{release.company}</h3>
+								<p class="role">{release.role}</p>
+							</div>
+							<div class="when">
+								<p class="period">{release.period}</p>
+								<p class="location">{release.location}</p>
+							</div>
+						</div>
+
+						<div class="tags">
+							{release.tags.map((tag) => (
+								<span class="chip">{tag}</span>
+							))}
+						</div>
+
+						<ul class="entries">
+							{release.entries.map((entry) => (
+								<li class={`entry ${entry.type}`}>
+									<span class="mark">{marks[entry.type]}</span>
+									{entry.text}
+								</li>
+							))}
+						</ul>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.legend {
+		display: flex;
+		gap: 18px;
+		font-family: var(--font-mono);
+		font-size: 12.5px;
+		color: var(--muted);
+		margin: 0 0 40px;
+	}
+
+	.legend .added {
+		color: var(--added);
+	}
+	.legend .changed {
+		color: var(--signal);
+	}
+
+	.releases {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.release {
+		padding: 32px 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.release-head {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		gap: 18px;
+		align-items: baseline;
+		margin-bottom: 14px;
+	}
+
+	.version {
+		font-family: var(--font-mono);
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--muted);
+		background: var(--paper-raised);
+		border: 1px solid var(--line);
+		border-radius: 4px;
+		padding: 3px 8px;
+		align-self: start;
+	}
+
+	.who h3 {
+		font-size: 20px;
+		font-weight: 600;
+	}
+
+	.role {
+		margin-top: 2px;
+		font-size: 14px;
+		color: var(--muted);
+	}
+
+	.when {
+		text-align: right;
+		font-family: var(--font-mono);
+		font-size: 12.5px;
+		color: var(--muted);
+	}
+
+	.when .period {
+		color: var(--ink);
+	}
+
+	.when .location {
+		margin-top: 2px;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-bottom: 18px;
+	}
+
+	.entries {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.entry {
+		display: flex;
+		gap: 10px;
+		font-size: 15px;
+		color: var(--muted);
+		line-height: 1.6;
+	}
+
+	.entry .mark {
+		flex: none;
+		font-family: var(--font-mono);
+		font-weight: 600;
+		width: 14px;
+	}
+
+	.entry.added .mark {
+		color: var(--added);
+	}
+	.entry.changed .mark {
+		color: var(--signal);
+	}
+	.entry.fixed .mark {
+		color: var(--muted);
+	}
+
+	@media (max-width: 640px) {
+		.release-head {
+			grid-template-columns: 1fr;
+			gap: 8px;
+		}
+		.when {
+			text-align: left;
+		}
+	}
+</style>

@@ -1,0 +1,99 @@
+---
+import { getYearsExperience } from '../lib/experience';
+import { interpolate } from '../lib/i18n';
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].about;
+const years = getYearsExperience();
+---
+
+<section class="section" id="sobre">
+	<div class="wrap about-inner">
+		<div class="copy">
+			<p class="eyebrow">{t.eyebrow}</p>
+			<h2 class="section-title">{t.title}</h2>
+			{
+				t.paragraphs.map((paragraph) => (
+					<p>{interpolate(paragraph, { years })}</p>
+				))
+			}
+		</div>
+
+		<dl class="spec">
+			{
+				t.stats.map((stat) => (
+					<div class="spec-row">
+						<dt>{stat.label}</dt>
+						<dd>{interpolate(stat.value, { years })}</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</section>
+
+<style>
+	.about-inner {
+		display: grid;
+		grid-template-columns: 1.4fr 1fr;
+		gap: 64px;
+	}
+
+	.copy p {
+		color: var(--muted);
+		font-size: 16px;
+		line-height: 1.75;
+		margin-bottom: 18px;
+	}
+
+	.copy p:last-child {
+		margin-bottom: 0;
+	}
+
+	.spec {
+		align-self: start;
+		background: var(--paper-raised);
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		padding: 4px 20px;
+		margin: 0;
+	}
+
+	.spec-row {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 16px 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.spec-row:last-child {
+		border-bottom: none;
+	}
+
+	.spec dt {
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--muted);
+	}
+
+	.spec dd {
+		margin: 0;
+		font-size: 14.5px;
+		font-weight: 500;
+	}
+
+	@media (max-width: 780px) {
+		.about-inner {
+			grid-template-columns: 1fr;
+			gap: 36px;
+		}
+	}
+</style>

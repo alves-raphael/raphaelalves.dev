@@ -1,0 +1,191 @@
+---
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].nav;
+---
+
+<header class="nav">
+	<div class="wrap nav-inner">
+		<a href="#top" class="mark" aria-label="Raphael Alves">
+			<span class="mark-box">RA</span>
+		</a>
+
+		<nav aria-label="Main navigation">
+			<ul>
+				{
+					t.links.map((link) => (
+						<li>
+							<a href={`#${link.id}`}>
+								<span class="route-slash">/</span>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div class="right">
+			<a class="location" href="#contato">
+				<span class="dot" aria-hidden="true"></span>
+				{t.location}
+			</a>
+			<button type="button" class="lang-switch" data-lang={lang} data-href={t.switchHref}>
+				{t.switchLabel}
+			</button>
+		</div>
+	</div>
+</header>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('.lang-switch').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const target = btn.dataset.href;
+			const other = btn.dataset.lang === 'pt' ? 'en' : 'pt';
+			try {
+				localStorage.setItem('lang-choice', other);
+			} catch (e) {
+				/* ignore */
+			}
+			if (target) window.location.href = target;
+		});
+	});
+</script>
+
+<style>
+	.nav {
+		position: sticky;
+		top: 0;
+		z-index: 40;
+		background: color-mix(in srgb, var(--paper) 88%, transparent);
+		backdrop-filter: blur(10px);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.nav-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		height: 64px;
+	}
+
+	.mark {
+		text-decoration: none;
+		flex: none;
+	}
+
+	.mark-box {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 34px;
+		height: 34px;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 14px;
+		color: var(--paper);
+		background: var(--ink);
+		border-radius: 4px;
+	}
+
+	nav ul {
+		list-style: none;
+		display: flex;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+	}
+
+	nav a {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 1px;
+		font-family: var(--font-mono);
+		font-size: 13.5px;
+		color: var(--muted);
+		text-decoration: none;
+		padding: 8px 10px;
+		border-radius: 4px;
+		transition:
+			color 0.15s ease,
+			background 0.15s ease;
+	}
+
+	nav a:hover {
+		color: var(--ink);
+		background: var(--paper-raised);
+	}
+
+	.route-slash {
+		color: var(--signal);
+	}
+
+	.right {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		flex: none;
+	}
+
+	.location {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		font-family: var(--font-mono);
+		font-size: 12.5px;
+		color: var(--muted);
+		text-decoration: none;
+	}
+
+	.dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--added);
+	}
+
+	.lang-switch {
+		font-family: var(--font-mono);
+		font-size: 12px;
+		font-weight: 500;
+		color: var(--muted);
+		background: transparent;
+		border: 1px solid var(--line);
+		border-radius: 4px;
+		padding: 5px 9px;
+		cursor: pointer;
+		transition:
+			color 0.15s ease,
+			border-color 0.15s ease;
+	}
+
+	.lang-switch:hover {
+		color: var(--ink);
+		border-color: var(--ink);
+	}
+
+	@media (max-width: 640px) {
+		.location span:last-child {
+			display: none;
+		}
+		nav ul {
+			gap: 0;
+		}
+		nav a {
+			padding: 8px 7px;
+			font-size: 12.5px;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.location {
+			display: none;
+		}
+	}
+</style>

@@ -1,0 +1,87 @@
+---
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].contact;
+---
+
+<section class="section contact" id="contato">
+	<div class="wrap">
+		<p class="eyebrow">{t.eyebrow}</p>
+		<h2 class="section-title">{t.title}</h2>
+		<p class="pitch">
+			{t.pitch}
+		</p>
+
+		<ul class="links">
+			{
+				t.links.map((link) => (
+					<li>
+						<a href={link.href} target="_blank" rel="noopener noreferrer">
+							{link.label}
+							<span class="arrow" aria-hidden="true">
+								→
+							</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+
+		<a class="btn btn-primary cv" href="/cv-raphael-alves.pdf" download>{t.downloadCv}</a>
+	</div>
+</section>
+
+<style>
+	.contact {
+		padding-bottom: 64px;
+	}
+
+	.pitch {
+		max-width: 52ch;
+		color: var(--muted);
+		font-size: 16px;
+		line-height: 1.7;
+		margin-bottom: 40px;
+	}
+
+	.links {
+		list-style: none;
+		margin: 0 0 40px;
+		padding: 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.links li {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.links a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 20px 4px;
+		font-family: var(--font-mono);
+		font-size: 16px;
+		text-decoration: none;
+		color: var(--ink);
+		transition: color 0.15s ease;
+	}
+
+	.links a:hover {
+		color: var(--signal);
+	}
+
+	.links a:hover .arrow {
+		transform: translateX(4px);
+	}
+
+	.arrow {
+		color: var(--signal);
+		transition: transform 0.15s ease;
+	}
+</style>

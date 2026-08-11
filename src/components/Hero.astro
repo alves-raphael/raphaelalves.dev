@@ -1,0 +1,247 @@
+---
+import { getYearsExperience } from '../lib/experience';
+import { interpolate } from '../lib/i18n';
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].hero;
+const years = getYearsExperience();
+---
+
+<section class="hero" id="top">
+	<div class="grid-bg" aria-hidden="true"></div>
+	<div class="wrap hero-inner">
+		<div class="copy">
+			<p class="eyebrow">{t.eyebrow}<span class="cursor" aria-hidden="true"></span></p>
+			<h1>Raphael Alves</h1>
+			<p class="role">{t.role}</p>
+			<p class="pitch">
+				{interpolate(t.pitch, { years })}
+			</p>
+
+			<div class="actions">
+				<a class="btn btn-primary" href="mailto:alves.raphael100@gmail.com">{t.talk}</a>
+				<a class="btn btn-ghost" href="/cv-raphael-alves.pdf" download>{t.downloadCv}</a>
+			</div>
+
+			<div class="social">
+				<a href="https://github.com/alves-raphael" target="_blank" rel="noopener noreferrer"
+					>github.com/alves-raphael</a
+				>
+				<span class="sep" aria-hidden="true">·</span>
+				<a
+					href="https://www.linkedin.com/in/raphael-alves-dev"
+					target="_blank"
+					rel="noopener noreferrer">linkedin/raphael-alves-dev</a
+				>
+			</div>
+		</div>
+
+		<aside class="response" aria-hidden="true">
+			<div class="response-bar">
+				<span class="dot red"></span><span class="dot yellow"></span><span class="dot green"
+				></span>
+				<span class="response-title">200 OK</span>
+			</div>
+			<pre><code><span class="punct">{'{'}</span>
+  <span class="key">"role"</span><span class="punct">:</span> <span class="str">"Fullstack Senior Engineer"</span><span class="punct">,</span>
+  <span class="key">"stack"</span><span class="punct">:</span> <span class="punct">[</span>
+    <span class="str">"Node.js"</span><span class="punct">,</span> <span class="str">"React"</span><span class="punct">,</span>
+    <span class="str">"TypeScript"</span><span class="punct">,</span> <span class="str">"AWS"</span>
+  <span class="punct">]</span><span class="punct">,</span>
+  <span class="key">"years_experience"</span><span class="punct">:</span> <span class="num">{years}</span><span class="punct">,</span>
+  <span class="key">"based_in"</span><span class="punct">:</span> <span class="str">"São Paulo, BR"</span><span class="punct">,</span>
+  <span class="key">"status"</span><span class="punct">:</span> <span class="str added">"shipping"</span>
+<span class="punct">{'}'}</span></code></pre>
+		</aside>
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		overflow: hidden;
+		padding: 72px 0 88px;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.grid-bg {
+		position: absolute;
+		inset: 0;
+		background-image: radial-gradient(var(--line) 1px, transparent 1px);
+		background-size: 26px 26px;
+		mask-image: radial-gradient(ellipse 80% 60% at 70% 0%, black 40%, transparent 90%);
+		pointer-events: none;
+	}
+
+	.hero-inner {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1.15fr 0.85fr;
+		gap: 56px;
+		align-items: center;
+	}
+
+	.cursor {
+		display: inline-block;
+		width: 8px;
+		height: 14px;
+		margin-left: 2px;
+		background: var(--signal);
+		transform: translateY(2px);
+		animation: blink 1.1s step-end infinite;
+	}
+
+	@keyframes blink {
+		0%,
+		45% {
+			opacity: 1;
+		}
+		50%,
+		100% {
+			opacity: 0;
+		}
+	}
+
+	h1 {
+		font-size: clamp(42px, 7vw, 68px);
+		font-weight: 700;
+		margin-bottom: 10px;
+	}
+
+	.role {
+		font-family: var(--font-mono);
+		font-size: clamp(14px, 2vw, 16.5px);
+		color: var(--signal);
+		margin-bottom: 22px;
+	}
+
+	.pitch {
+		max-width: 46ch;
+		font-size: 17px;
+		color: var(--muted);
+		line-height: 1.65;
+		margin-bottom: 34px;
+	}
+
+	.actions {
+		display: flex;
+		gap: 12px;
+		flex-wrap: wrap;
+		margin-bottom: 28px;
+	}
+
+	.social {
+		font-family: var(--font-mono);
+		font-size: 13px;
+		color: var(--muted);
+	}
+
+	.social a {
+		text-decoration: none;
+		color: var(--muted);
+		border-bottom: 1px solid var(--line);
+		padding-bottom: 1px;
+	}
+
+	.social a:hover {
+		color: var(--ink);
+		border-color: var(--ink);
+	}
+
+	.sep {
+		margin: 0 8px;
+		color: var(--line);
+	}
+
+	.response {
+		background: var(--ink);
+		color: #cfd6e0;
+		border-radius: 10px;
+		overflow: hidden;
+		box-shadow: 0 20px 60px -20px rgba(16, 21, 31, 0.45);
+		justify-self: end;
+		width: 100%;
+		max-width: 380px;
+	}
+
+	.response-bar {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		padding: 10px 14px;
+		background: rgba(255, 255, 255, 0.06);
+	}
+
+	.response-bar .dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+	}
+
+	.dot.red {
+		background: #ff5f56;
+	}
+	.dot.yellow {
+		background: #ffbd2e;
+	}
+	.dot.green {
+		background: #27c93f;
+	}
+
+	.response-title {
+		margin-left: 8px;
+		font-family: var(--font-mono);
+		font-size: 12px;
+		color: var(--added);
+	}
+
+	.response pre {
+		margin: 0;
+		padding: 18px 16px 20px;
+		font-family: var(--font-mono);
+		font-size: 12.5px;
+		line-height: 1.75;
+		overflow-x: auto;
+	}
+
+	.key {
+		color: #8fb8ff;
+	}
+	.str {
+		color: #ffb787;
+	}
+	.str.added {
+		color: #5fe0c4;
+	}
+	.num {
+		color: #ffb787;
+	}
+	.punct {
+		color: #6b7688;
+	}
+
+	@media (max-width: 860px) {
+		.hero-inner {
+			grid-template-columns: 1fr;
+		}
+		.response {
+			justify-self: stretch;
+			max-width: 100%;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.actions {
+			flex-direction: column;
+			align-items: stretch;
+		}
+		.actions .btn {
+			justify-content: center;
+		}
+	}
+</style>
