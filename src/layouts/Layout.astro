@@ -71,10 +71,15 @@ const ptUrl = new URL('/pt/', site).toString();
 			rel="stylesheet"
 		/>
 
-		<script
-			defer
-			src="https://umami.raphaelalves.dev/script.js"
-			data-website-id="f2a2f95b-5707-46a3-981d-d5a78afaef1f"></script>
+		{
+			import.meta.env.PROD && (
+				<script
+					defer
+					src="https://umami.raphaelalves.dev/script.js"
+					data-website-id="f2a2f95b-5707-46a3-981d-d5a78afaef1f"
+				/>
+			)
+		}
 	</head>
 	<body>
 		<slot />
